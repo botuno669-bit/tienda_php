@@ -1,22 +1,32 @@
 <?php
 // includes/header.php
-// Nota: no inicies sesión aquí si no la necesitas
+// cargar configuraciones para usar BASE_URL en enlaces
+require_once __DIR__ . '/../config.php';
 ?>
 <!DOCTYPE html>
-<html lang="es">
+<html>
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Mi Tienda PHP</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta charset="utf-8">
+  <title>Mi Tienda</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- CSS global: usar ruta absoluta basada en BASE_URL -->
+  <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/styles.css">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-  <div class="container">
-    <a class="navbar-brand" href="<?php echo BASE_URL; ?>/list.php">Mi Tienda</a>
-    <div>
-      <a class="btn btn-sm btn-success" href="<?php echo BASE_URL; ?>/create.php">Nuevo producto</a>
-    </div>
-  </div>
-</nav>
+
 <div class="container">
+  <header class="header">
+    <a class="brand" href="<?php echo BASE_URL; ?>/list.php">
+      <div class="logo">MT</div>
+      <div>
+        <div style="font-weight:700">Mini Tienda</div>
+        <div class="small">CRUD en PHP + MySQL</div>
+      </div>
+    </a>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="<?php echo BASE_URL; ?>/create.php">Nuevo producto</a>
+      <a class="btn btn-ghost" href="<?php echo BASE_URL; ?>/clientes.php">Clientes</a>
+    </div>
+  </header>

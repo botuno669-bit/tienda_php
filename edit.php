@@ -1,36 +1,61 @@
 <?php
-require_once __DIR__ . '/config.php';
-require_once __DIR__ . '/conexion.php';
-require_once __DIR__ . '/includes/header.php';
+// edit.php
+include "conexion.php";
 
-$id = isset($_GET['id']) ? intval($_GET['id']) : 0;
-if ($id <= 0) {
-    die('ID inválido');
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+if (!$id) {
+    header('Location: list.php');
+    exit;
 }
 
+// Obtener producto
 $stmt = $pdo->prepare("SELECT * FROM productos WHERE id = :id");
 $stmt->execute([':id' => $id]);
-$p = $stmt->fetch();
-
+$p = $stmt->fetch(PDO::FETCH_ASSOC);
 if (!$p) {
     die('Producto no encontrado');
 }
-?>
 
+// Obtener categorías
+$stmt2 = $pdo->query("SELECT id, nombre FROM categorias ORDER BY nombre");
+$categorias = $stmt2->fetchAll(PDO::FETCH_ASSOC);
+?>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Editar producto</title>
+</head>
+<body>
+<?php include 'includes/header.php'; ?>
+<div class="card">
 <h2>Editar producto</h2>
 
-<form action="<?php echo BASE_URL; ?>/update.php" method="POST" class="mt-3">
-    <input type="hidden" name="id" value="<?php echo htmlspecialchars($p['id']); ?>">
-    <div class="mb-3">
-        <label class="form-label">Nombre</label>
-        <input type="text" name="nombre" class="form-control" required maxlength="100" value="<?php echo htmlspecialchars($p['nombre']); ?>">
-    </div>
-    <div class="mb-3">
-        <label class="form-label">Precio</label>
-        <input type="number" name="precio" class="form-control" required step="0.01" min="0" value="<?php echo htmlspecialchars($p['precio']); ?>">
-    </div>
-    <button class="btn btn-primary">Actualizar</button>
-    <a href="<?php echo BASE_URL; ?>/list.php" class="btn btn-secondary">Cancelar</a>
+<form action="update.php" method="POST">
+    <input type="hidden" name="id" value="<?php echo $p['id']; ?>">
+
+    <label>Nombre:</label>
+    <input type="text" name="nombre" value="<?php echo htmlspecialchars($p['nombre'], ENT_QUOTES, 'UTF-8'); ?>" required><br><br>
+
+    <label>Precio:</label>
+    <input type="number" step="0.01" name="precio" value="<?php echo htmlspecialchars($p['precio'], ENT_QUOTES, 'UTF-8'); ?>" required><br><br>
+
+    <label>Categoría:</label>
+    <select name="categoria_id" required>
+        <option value="">-- Selecciona --</option>
+        <?php foreach($categorias as $c): ?>
+            <option value="<?php echo $c['id']; ?>" <?php echo ($p['categoria_id'] == $c['id']) ? 'selected' : ''; ?>>
+                <?php echo htmlspecialchars($c['nombre'], ENT_QUOTES, 'UTF-8'); ?>
+            </option>
+        <?php endforeach; ?>
+    </select>
+    <br><br>
+
+    <button type="submit">Actualizar</button>
 </form>
 
-<?php require_once __DIR__ . '/includes/footer.php'; ?>
+<p><a href="list.php">Volver a la lista</a></p>
+</div>
+<?php include 'includes/footer.php'; ?>
+</body>
+</html>

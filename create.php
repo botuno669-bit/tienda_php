@@ -1,20 +1,41 @@
 <?php
-require_once __DIR__ . '/config.php';
-require_once __DIR__ . '/includes/header.php';
+include "conexion.php";
+$stmt = $pdo->query("SELECT id, nombre FROM categorias ORDER BY nombre");
+$categorias = $stmt->fetchAll(PDO::FETCH_ASSOC);
+include 'includes/header.php';
 ?>
-<h2>Nuevo producto</h2>
+<div class="card">
+  <h2>Nuevo producto</h2>
 
-<form action="<?php echo BASE_URL; ?>/store.php" method="POST" class="mt-3">
-    <div class="mb-3">
-        <label class="form-label">Nombre</label>
-        <input type="text" name="nombre" class="form-control" required maxlength="100">
-    </div>
-    <div class="mb-3">
-        <label class="form-label">Precio</label>
-        <input type="number" name="precio" class="form-control" required step="0.01" min="0">
-    </div>
-    <button class="btn btn-primary">Guardar</button>
-    <a href="<?php echo BASE_URL; ?>/list.php" class="btn btn-secondary">Cancelar</a>
-</form>
+  <form action="store.php" method="POST">
+    <div class="form-row">
+      <div class="field">
+        <label>Nombre</label>
+        <input type="text" name="nombre" required>
+      </div>
 
-<?php require_once __DIR__ . '/includes/footer.php'; ?>
+      <div class="field">
+        <label>Precio</label>
+        <input type="number" step="0.01" name="precio" required>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label>Categoría</label>
+        <select name="categoria_id" required>
+          <option value="">-- Selecciona --</option>
+          <?php foreach($categorias as $c): ?>
+            <option value="<?php echo $c['id']; ?>"><?php echo htmlspecialchars($c['nombre'], ENT_QUOTES, 'UTF-8'); ?></option>
+          <?php endforeach; ?>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <button class="btn btn-primary" type="submit">Guardar</button>
+      <a class="btn btn-ghost" href="list.php">Cancelar</a>
+    </div>
+  </form>
+</div>
+<?php include 'includes/footer.php'; ?>

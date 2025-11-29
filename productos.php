@@ -3,22 +3,26 @@ $productos = [
     ["nombre" => "Teclado", "precio" => 50000],
     ["nombre" => "Mouse", "precio" => 30000]
 ];
+// incluir layout y estilos
+include 'includes/header.php';
 ?>
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Productos</title>
-</head>
-<body>
-<h1>Lista de productos</h1>
+<div class="card">
+  <h1>Lista de productos</h1>
 
-<?php foreach($productos as $p): ?>
-    <div>
-        <h3><?php echo $p["nombre"]; ?></h3>
-        <p>Precio: <?php echo $p["precio"]; ?></p>
-    </div>
-<?php endforeach; ?>
+  <div class="product-grid" style="margin-top:12px;">
+    <?php foreach($productos as $p): ?>
+      <div class="product-card">
+        <div class="product-header">
+          <div class="product-title"><?php echo htmlspecialchars($p['nombre'], ENT_QUOTES, 'UTF-8'); ?></div>
+          <div class="product-price"><?php echo number_format((float)$p['precio'], 2, ',', '.'); ?> <span class="currency">COP</span></div>
+        </div>
+        <div class="product-body">
+          <div class="product-category small">Producto de ejemplo</div>
+        </div>
+      </div>
+    <?php endforeach; ?>
+  </div>
+</div>
 
-</body>
-</html>
+<?php include 'includes/footer.php'; ?>
 
